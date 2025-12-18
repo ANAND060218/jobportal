@@ -1,10 +1,13 @@
 import axios from 'axios';
 
+// Use environment variable for API URL, fallback to localhost for development
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5002/api';
+
 const api = axios.create({
-  baseURL: 'http://localhost:5002/api'
+  baseURL: API_BASE_URL
 });
 
-console.log('🔌 Connecting to Backend at: http://localhost:5001/api');
+console.log('🔌 Connecting to Backend at:', API_BASE_URL);
 
 // Inject JWT token from localStorage into all requests
 api.interceptors.request.use(
