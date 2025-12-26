@@ -69,7 +69,12 @@ export const ThemeProvider = ({ children }) => {
 
     // Apply theme to document
     useEffect(() => {
-        const theme = themes[currentTheme];
+        // Fallback to morning theme if currentTheme is invalid or undefined
+        const theme = themes[currentTheme] || themes.morning;
+
+        // Safety check - if theme is somehow still undefined, don't proceed
+        if (!theme) return;
+
         const root = document.documentElement;
         const body = document.body;
 
@@ -81,18 +86,20 @@ export const ThemeProvider = ({ children }) => {
         }
 
         // Apply theme CSS variables
-        Object.entries(theme.colors).forEach(([key, value]) => {
-            root.style.setProperty(`--theme-${key}`, value);
-        });
+        if (theme.colors) {
+            Object.entries(theme.colors).forEach(([key, value]) => {
+                root.style.setProperty(`--theme-${key}`, value);
+            });
 
-        // Update body styles directly
-        body.style.backgroundColor = theme.colors.bg;
-        body.style.color = theme.colors.text;
+            // Update body styles directly
+            body.style.backgroundColor = theme.colors.bg;
+            body.style.color = theme.colors.text;
 
-        // Update meta theme-color for mobile browsers
-        const metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) {
-            metaTheme.setAttribute('content', theme.colors.bg);
+            // Update meta theme-color for mobile browsers
+            const metaTheme = document.querySelector('meta[name="theme-color"]');
+            if (metaTheme) {
+                metaTheme.setAttribute('content', theme.colors.bg);
+            }
         }
     }, [currentTheme]);
 

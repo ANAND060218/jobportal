@@ -4,6 +4,10 @@
     "framework": "create-react-app",
     "rewrites": [
         {
+            "source": "/manifest.json",
+            "destination": "/manifest.json"
+        },
+        {
             "source": "/(.*)",
             "destination": "/index.html"
         }
